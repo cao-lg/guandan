@@ -1891,13 +1891,15 @@ function triggerAIPlay() {
 
 .hand-cards {
   display: flex;
-  gap: 0.25rem;
   justify-content: center;
+  align-items: flex-end;
+  gap: 0;
   overflow-x: auto;
-  padding: 0.5rem 0;
+  padding: 1.5rem 0.5rem 0.25rem;
   margin-bottom: 1rem;
-  min-height: 110px;
-  max-height: 120px;
+  min-height: 120px;
+  max-height: 140px;
+  scroll-behavior: smooth;
 }
 
 .hand-cards::-webkit-scrollbar {
@@ -1905,30 +1907,43 @@ function triggerAIPlay() {
 }
 
 .hand-card {
-  /* 真实扑克牌尺寸比例 2.5:3.5 */
-  width: 62px;
-  height: 88px;
+  /* 扑克牌尺寸比例 2.5:3.5
+  叠加摆放：第 2 张起负 margin 叠加，保证 27 张牌一行显示
+
+  叠加策略：第 2 张起负 margin-left:-14px
+  鼠标悬停 / 选中时上浮到最上层，并露出完整图案 */
+  width: 44px;
+  height: 64px;
   background: transparent;
   border-radius: 6px;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
   flex-shrink: 0;
   animation: card-enter 0.3s ease-out backwards;
   position: relative;
   overflow: hidden;
+  z-index: 1;
+}
+
+/* 除第 1 张以外全部向左叠加
+  让卡牌之间的叠加让 27 张牌在一行内容纳 */
+.hand-card:nth-child(n+2) {
+  margin-left: -14px;
 }
 
 .hand-card.playable:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5);
+  transform: translateY(-10px);
+  box-shadow: 0 10px 18px rgba(0, 0, 0, 0.55);
+  z-index: 100;
 }
 
 .hand-card.selected {
-  transform: translateY(-16px);
+  transform: translateY(-18px);
   box-shadow:
     0 12px 24px rgba(251, 191, 36, 0.55),
-    0 0 0 3px #fbbf24;
+    0 0 0 2px #fbbf24;
+  z-index: 200;
 }
 
 .card-svg {
